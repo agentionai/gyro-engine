@@ -36,8 +36,8 @@ held-out text: 0.146 against 0.200 for ggml-org IQ4_NL). With 128 GB, take our l
 [AP files](https://huggingface.co/agentionai/Qwen3.8-Flash-Next-AP-GGUF): AP-Q4_K_XL needs 67.4 GiB at 0.107. Browse all
 our models on [Hugging Face](https://huggingface.co/agentionai).
 <!-- Figures from the Gyro card's quality chart (held-out set): Gyro-L 0.146 at 50.21 GiB, ggml-org IQ4_NL 0.200 at
-68.21, AP-Q4_K_XL 0.107 at 67.38 (Belay to confirm the Gyro-L / IQ4_NL pair; S13 covers AP-Q4_K_XL); S9 (126B). Hold this lead until Gyro-S has run end to end in the app (box 3 test, fwr
-gyro-beta-appimage); if it hasn't, lead with what runs. -->
+68.21, AP-Q4_K_XL 0.107 at 67.38 (Belay to confirm the Gyro-L / IQ4_NL pair; S13 covers AP-Q4_K_XL); S9 (126B). Hold this lead until Gyro-L
+and an AP file have run end to end in the release app (AP Q5 ran in the app on 11-30; box 3 tonight tests Gyro-S). -->
 
 ---
 
