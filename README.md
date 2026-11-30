@@ -179,7 +179,7 @@ The app shows the exact commands for the model you have loaded, with pi and curl
 | | |
 |---|---|
 | **Machine** | Ryzen AI Max (Strix Halo, gfx1151 GPU). Other GPUs aren't supported. |
-| **System** | Linux x86_64 with glibc 2.39 or newer (Ubuntu 24.04 or newer, for example) and the amdgpu kernel driver, which current kernels include. No ROCm, no Vulkan. |
+| **System** | Linux x86_64 with glibc 2.39 or newer and the kernel's amdgpu driver with its compute interface (`/dev/kfd`). Tested on kernel 7.0 (Ubuntu); the app checks the driver on first start and says what's missing. No ROCm, no Vulkan. |
 | **GPU access** | Your user in the `render` group: `sudo usermod -aG render $USER`, then log out and in. The app checks this on first start. |
 | **Memory** | The dial shows which models fit before you download. Inkling 2 Mini fits any Strix Halo box. The biggest ones need the GPU to address most of the memory: the app explains the two kernel parameters that raise it. Your call. |
 | **Disk** | About 8 to 120 GB per model. Parts shared between models download once. |
