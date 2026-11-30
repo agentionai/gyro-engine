@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- README art: each [data-shot] element is rendered to ../media/<name>.png by app/scripts/readme-art.mjs.
+     Pictures come from ../screenshots/ (regenerate those from the real engine before publishing).
+     Solar identity, same tokens and fonts as the app. No speeds here: numbers only from the claims ledger. -->
+<html><head><meta charset="utf-8"><title>Readme art</title>
+<style>
+@font-face { font-family: 'Big Shoulders Display'; font-weight: 800; src: url(fonts/big-shoulders-display-latin-800-normal.woff2); }
+@font-face { font-family: 'Big Shoulders Display'; font-weight: 600; src: url(fonts/big-shoulders-display-latin-600-normal.woff2); }
+@font-face { font-family: 'Inter Tight'; font-weight: 400; src: url(fonts/inter-tight-latin-400-normal.woff2); }
+@font-face { font-family: 'Inter Tight'; font-weight: 500; src: url(fonts/inter-tight-latin-500-normal.woff2); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; src: url(fonts/ibm-plex-mono-latin-500-normal.woff2); }
+:root {
+  --bg: #111110; --surface: #1a1a18; --line: #2b2a26; --line2: #3f3d37;
+  --ink: #f4efe4; --soft: #d2cbbb; --dim: #8f887a; --accent: #ffb020; --accent2: #ff6b2c;
+  --display: 'Big Shoulders Display', sans-serif; --ui: 'Inter Tight', sans-serif; --mono: 'IBM Plex Mono', monospace;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: #000; padding: 40px; display: grid; gap: 40px; justify-content: start; }
+.kick { font: 500 15px/1 var(--mono); letter-spacing: .32em; text-transform: uppercase; color: var(--accent); }
+.grain::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: repeating-linear-gradient(0deg, #ffffff05 0 1px, transparent 1px 3px); }
+
+/* ---- hero 1600x860 ---- */
+#hero { position: relative; width: 1600px; height: 860px; overflow: hidden; background:
+  radial-gradient(900px 700px at 1180px 380px, #ffb0201c, transparent 60%),
+  radial-gradient(600px 500px at 1260px 560px, #ff6b2c14, transparent 70%), var(--bg); }
+#hero .dial { position: absolute; width: 940px; height: 940px; left: 780px; top: -40px; border-radius: 50%;
+  background: url(../screenshots/1-dial.png) no-repeat; background-size: 2256px 1410px; background-position: -658px -270px;
+  box-shadow: 0 0 0 1px #ffffff08, 0 0 140px 20px #ffb02022; transform: rotate(-8deg); }
+#hero .dial::after { content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, transparent 52%, #111110cc 71%, var(--bg) 74%); }
+#hero .copy { position: absolute; left: 96px; top: 84px; width: 720px; }
+#hero h1 { font: 800 150px/.84 var(--display); color: var(--ink); text-transform: uppercase; letter-spacing: -.005em; margin: 24px 0 30px; }
+#hero h1 span { display: block; }
+#hero h1 .hot { color: var(--accent); text-shadow: 0 0 40px #ffb02055; }
+#hero p { font: 400 25px/1.4 var(--ui); color: var(--soft); max-width: 620px; }
+#hero p b { color: var(--ink); font-weight: 500; }
+#hero .chips { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+.chip { font: 500 13px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--soft);
+  border: 1px solid var(--line2); padding: 12px 16px; clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px)); background: #ffffff05; }
+.chip i { font-style: normal; color: var(--accent); margin-right: 8px; }
+#hero .brand { position: absolute; right: 56px; bottom: 44px; display: flex; align-items: center; gap: 14px;
+  font: 800 34px/1 var(--display); color: var(--ink); text-transform: uppercase; letter-spacing: .02em; }
+#hero .brand svg { width: 34px; height: 34px; }
+#hero .rule { position: absolute; left: 96px; right: 56px; bottom: 100px; height: 1px; background: linear-gradient(90deg, var(--line2), transparent 70%); }
+#hero .foot { position: absolute; left: 96px; bottom: 48px; font: 500 13px/1 var(--mono); letter-spacing: .24em; color: var(--dim); text-transform: uppercase; }
+
+/* ---- feature tiles 800x620 ---- */
+.tile { position: relative; width: 800px; height: 620px; background: radial-gradient(700px 400px at 50% 0, #ffb02010, transparent 70%), var(--bg);
+  border: 1px solid var(--line); overflow: hidden; }
+.tile .pic { position: absolute; left: 40px; top: 40px; width: 720px; height: 400px; background-repeat: no-repeat;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  box-shadow: 0 30px 60px #0008; }
+.tile .pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 70%, #11111099); }
+.tile .frame { position: absolute; left: 39px; top: 39px; width: 722px; height: 402px; border: 1px solid #ffb02055;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px)); }
+.tile .txt { position: absolute; left: 40px; right: 40px; top: 468px; }
+.tile h2 { font: 800 56px/.95 var(--display); color: var(--ink); text-transform: uppercase; margin-top: 14px; }
+.tile h2 em { font-style: normal; color: var(--accent); }
+.tile .n { position: absolute; right: 40px; top: 470px; font: 800 96px/.8 var(--display); color: transparent; -webkit-text-stroke: 1px var(--line2); }
+
+#t-preview .pic { background-image: url(../screenshots/2-chat-preview.png); background-size: 992px 620px; background-position: -272px -30px; }
+#t-agent .pic { background-image: url(../screenshots/3-agent-approval.png); background-size: 1600px 1000px; background-position: -500px -395px; }
+#t-monitor .pic { background-image: url(../screenshots/4-monitor.png); background-size: 1120px 700px; background-position: 0 0; }
+#t-apps .pic { background-image: url(../screenshots/5-other-apps.png); background-size: 1440px 900px; background-position: -230px -70px; }
+
+/* ---- facts strip 1600x220 ---- */
+#facts { width: 1600px; height: 250px; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+#facts div { padding: 44px 36px; border-left: 1px solid var(--line); }
+#facts div:first-child { border-left: 0; }
+#facts b { display: block; font: 800 84px/.9 var(--display); color: var(--ink); text-transform: uppercase; }
+#facts b i { font-style: normal; color: var(--accent); }
+#facts span { display: block; margin-top: 18px; font: 500 19px/1.4 var(--mono); letter-spacing: .14em; color: var(--dim); text-transform: uppercase; }
+</style></head>
+<body>
+
+<section id="hero" class="grain" data-shot="hero">
+  <div class="dial"></div>
+  <div class="copy">
+    <div class="kick">Public beta · local inference engine + app</div>
+    <h1><span>Turn.</span><span>Press.</span><span class="hot">Talk.</span></h1>
+    <p><b>Big open models at full speed on your own machine.</b> Our engine, our quants, one app to chat, preview code and let an agent work in a folder. Nothing leaves the machine.</p>
+    <div class="chips"><span class="chip"><i>●</i>Local only</span><span class="chip"><i>●</i>One-line install</span><span class="chip"><i>●</i>OpenAI-compatible API</span></div>
+  </div>
+  <div class="rule"></div>
+  <div class="foot">gfx1151 · unified memory · Linux</div>
+  <div class="brand"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" stroke="#ffb020" stroke-width="2.5"/><circle cx="17" cy="17" r="6" fill="#ffb020"/></svg>Gyro Engine</div>
+</section>
+
+<section class="tile" id="t-preview" data-shot="tile-preview">
+  <div class="pic"></div><div class="frame"></div>
+  <div class="txt"><div class="kick">Live previews</div><h2>Ask for it.<br><em>Watch it run.</em></h2></div><div class="n">01</div>
+</section>
+
+<section class="tile" id="t-agent" data-shot="tile-agent">
+  <div class="pic"></div><div class="frame"></div>
+  <div class="txt"><div class="kick">Agent in a folder</div><h2>It plans. It edits.<br><em>You approve.</em></h2></div><div class="n">02</div>
+</section>
+
+<section class="tile" id="t-monitor" data-shot="tile-monitor">
+  <div class="pic"></div><div class="frame"></div>
+  <div class="txt"><div class="kick">Monitor</div><h2>Every token.<br><em>Every watt.</em></h2></div><div class="n">03</div>
+</section>
+
+<section class="tile" id="t-apps" data-shot="tile-apps">
+  <div class="pic"></div><div class="frame"></div>
+  <div class="txt"><div class="kick">Other apps</div><h2>Your tools.<br><em>Your engine.</em></h2></div><div class="n">04</div>
+</section>
+
+<section id="facts" data-shot="facts">
+  <div><b>0 <i>bytes</i></b><span>of your chats leave<br>the machine</span></div>
+  <div><b>1 <i>line</i></b><span>to install, no sudo,<br>run again to update</span></div>
+  <div><b style="text-transform:none">/v1</b><span>OpenAI-compatible API<br>for every other tool</span></div>
+  <div><b>Side <i>by</i> side</b><span>several models loaded<br>at once</span></div>
+</section>
+
+</body></html>

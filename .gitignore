@@ -1,0 +1,5 @@
+# Raw captures (inputs to media/); regenerate with npm run shots in the app.
+screenshots/
+# Fonts copied in by readme-art from the app's packages.
+art/fonts/
+preview.html
