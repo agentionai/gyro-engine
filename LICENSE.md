@@ -18,4 +18,6 @@ About → Licences and in `THIRD_PARTY_NOTICES.txt`. Models you download keep th
    AgentionAI is not liable for any damage arising from its use.
 6. **End.** This licence ends if you break its terms; you then stop using the software.
 
-Source code is not published yet. When it is, it will come with its own licence.
+Source code of the app and engine is not published yet; when it is, it will come with its own licence. The Gyro
+tensor format is open: its specification and reference decoder are published under Apache-2.0 at
+https://gitlab.com/agentionai-group/agention-gyro, and nothing in this licence limits your use of them.
