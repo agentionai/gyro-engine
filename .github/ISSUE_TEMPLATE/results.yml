@@ -20,6 +20,12 @@ body:
       label: Numbers
       description: Writing and reading speed from the Monitor, load time, anything else you measured. Screenshots welcome.
   - type: input
+    id: kernel
+    attributes:
+      label: Distribution and kernel
+      description: "Output of `uname -r`, and your distribution."
+      placeholder: e.g. Ubuntu 26.04, 7.0.0-44-generic
+  - type: input
     id: version
     attributes:
       label: App version

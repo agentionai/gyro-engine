@@ -192,6 +192,18 @@ The app shows the exact commands for the model you have loaded, with pi and curl
   app). An optional one-time setup that turns it back on is coming.
 - More in the [changelog](https://github.com/agentionai/gyro-engine/releases).
 
+## Tested setup
+
+We test on **Ubuntu 26.04 LTS with Linux kernel 7.0** and the amdgpu driver that comes with it. That's the setup to use
+if you want the fewest surprises. Other distributions and kernels may well work, but we haven't tried them yet.
+
+- Check your kernel with `uname -r`. Nothing extra to install: no ROCm, no Vulkan, no DKMS driver.
+- On first start the app checks the GPU driver, its compute interface (`/dev/kfd`) and your access to it, and tells you
+  what to change.
+- On another distribution or kernel? Tell us how it went, working or not, in a
+  [results issue](https://github.com/agentionai/gyro-engine/issues/new?template=results.yml) with your `uname -r`.
+  That's how this list grows.
+
 ## Feedback
 
 This is a beta: tell us what breaks, and what works.

@@ -15,6 +15,12 @@ body:
       description: In the app, Settings → Advanced → Copy diagnostics, and paste here. It holds versions, the machine check and the last error, never your chats.
       render: text
   - type: input
+    id: kernel
+    attributes:
+      label: Distribution and kernel
+      description: "Output of `uname -r`, and your distribution."
+      placeholder: e.g. Ubuntu 26.04, 7.0.0-44-generic
+  - type: input
     id: system
     attributes:
       label: Machine and system
