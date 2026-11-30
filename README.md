@@ -22,6 +22,7 @@
   <img alt="Public beta" src="https://img.shields.io/badge/status-public%20beta-ffb020?style=flat-square&labelColor=111110">
   <img alt="Linux x86_64" src="https://img.shields.io/badge/linux-x86__64-f4efe4?style=flat-square&labelColor=111110">
   <img alt="GPU gfx1151" src="https://img.shields.io/badge/gpu-gfx1151-ff6b2c?style=flat-square&labelColor=111110">
+  <img alt="No ROCm or Vulkan needed" src="https://img.shields.io/badge/ROCm%20%2F%20Vulkan-not%20needed-f4efe4?style=flat-square&labelColor=111110">
   <img alt="Models run locally" src="https://img.shields.io/badge/models-run%20locally-34d399?style=flat-square&labelColor=111110">
   <img alt="No account" src="https://img.shields.io/badge/account-none-34d399?style=flat-square&labelColor=111110">
 </p>
@@ -44,7 +45,8 @@ and an AP file have run end to end in the release app (AP Q5 ran in the app on 1
 ## Why Gyro Engine
 
 - **An engine for one chip.** Not a wrapper around a general-purpose runtime: our own inference engine, written for the
-  Strix Halo GPU (gfx1151) and its unified memory, with model files we make for it.
+  Strix Halo GPU (gfx1151) and its unified memory, with model files we make for it. **No ROCm or Vulkan to install:**
+  it talks to the GPU through the Linux kernel driver, and everything else it needs ships inside the app.
 - **Big models in your memory.** Our Gyro files shrink open models to fit, and the dial shows what fits **before** you
   download a byte. Inkling 2 Mini runs on any Strix Halo box; Qwen3.8-Flash-Next as Gyro-L on 64 GB, our AP files on 128 GB.
 - **From a question to a coding agent.** Chat, attach long documents, run what the model writes in a sandbox, or point an
@@ -176,7 +178,7 @@ The app shows the exact commands for the model you have loaded, with pi and curl
 | | |
 |---|---|
 | **Machine** | Ryzen AI Max (Strix Halo, gfx1151 GPU). Other GPUs aren't supported. |
-| **System** | Linux x86_64 with glibc 2.39 or newer (Ubuntu 24.04 or newer, for example) and the amdgpu driver. |
+| **System** | Linux x86_64 with glibc 2.39 or newer (Ubuntu 24.04 or newer, for example) and the amdgpu kernel driver, which current kernels include. No ROCm, no Vulkan. |
 | **GPU access** | Your user in the `render` group: `sudo usermod -aG render $USER`, then log out and in. The app checks this on first start. |
 | **Memory** | The dial shows which models fit before you download. Inkling 2 Mini fits any Strix Halo box. The biggest ones need the GPU to address most of the memory: the app explains the two kernel parameters that raise it. Your call. |
 | **Disk** | About 8 to 120 GB per model. Parts shared between models download once. |
