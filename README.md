@@ -1,7 +1,7 @@
 <!--
   README of agentionai/gyro-engine (releases now, the code at launch). Wording: Mira's pass (2026-11-30) merged with the
-  external review. Remove this block before going public. Open: [LAURENT] name, licence terms, what is open, "Built with
-  Marshall"; "No telemetry" and "nothing at start" hold only for builds with app 890f028: the release must carry it.
+  external review. Remove this block before going public. Open: [LAURENT] name, licence terms (LICENSE.md draft;
+  "no reverse engineering" of the binary vs the open format); "No telemetry" and "nothing at start" hold only for builds with app 890f028: the release must carry it.
   Media re-shot from the real engine (current set: demo engine, MOCK DATA badge).
 -->
 
@@ -46,6 +46,8 @@ gyro-beta-appimage); if it hasn't, lead with what runs. -->
   download a byte. Inkling 2 Mini runs on any Strix Halo box; Qwen3.8-Flash-Next with its weights in 27.6 GiB.
 - **From a question to a coding agent.** Chat, attach long documents, run what the model writes in a sandbox, or point an
   agent at a folder. It asks before it changes things, unless you've already allowed that kind of change.
+- **An open format.** Gyro files use a published tensor format: [specification and reference decoder](https://gitlab.com/agentionai-group/agention-gyro),
+  Apache-2.0, so anyone can read them.
 - **Private by default.** Models run on this machine. No account, no telemetry, chats saved here. The API listens on this
   machine only. [What goes over the network](#what-goes-over-the-network) is listed below.
 - **The box is your AI server.** An OpenAI-compatible API with tool calling, for Marshall, your editor and your own scripts.
@@ -196,14 +198,14 @@ This is a beta: tell us what breaks, and what works.
 
 ## Built with
 
-Electron and Preact; the agent comes from [@agentionai/agents](https://www.npmjs.com/package/@agentionai/agents).
-[LAURENT: "Built with Marshall" yes/no] Every component and its licence is listed in the app under **About → Licences**.
+[Marshall](https://www.npmjs.com/package/@agentionai/marshall-cli) and
+[@agentionai/agents](https://www.npmjs.com/package/@agentionai/agents), Electron and Preact. Every component and its licence is listed in the app under **About → Licences**.
 
 ## Licence
 
 The beta is free to use. **Source code isn't published yet:** this repo holds the releases and documentation. The
 binary is under the [beta licence](LICENSE.md): free to use and evaluate, no redistribution of the binary, no warranty.
-[LAURENT: what is open today, e.g. the file format or the decoder, with links] Models keep their own licences, linked
-from each model's page.
+**What is open:** the [Gyro tensor format](https://gitlab.com/agentionai-group/agention-gyro): its byte-level specification, a C and a Python
+decoder and a reference encoder, under Apache-2.0. Models keep their own licences, linked from each model's page.
 
 <p align="center"><br><sub>Made by AgentionAI · models run on your machine · no account</sub></p>
