@@ -29,11 +29,14 @@
 **Your Strix Halo box, put to work: chat, a coding agent and an API for your tools, on our own engine built for this one
 chip.** No account, no hosted models, no telemetry.
 
-**Qwen3.8-Flash-Next, a 126B model, on your Strix Halo: [Gyro-S](https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-GGUF)
-keeps its weights in 27.6 GiB of GPU memory, where our 4-bit AP-Q4_K_XL needs 67.4 GiB**, at a measured fidelity cost
-(KL divergence to the original model on held-out text: 0.331 vs 0.107). The 28.8 GB n-gram table is read from disk. Browse all our models on
-[Hugging Face](https://huggingface.co/agentionai).
-<!-- Ledger S13 (Belay, ec0194d; the card's held-out figures, Gyro-S v2; use 0.401 if this ever points at v1), S9 (126B). Hold this lead until Gyro-S has run end to end in the app (box 3 test, fwr
+**Qwen3.8-Flash-Next, a 126B model, on your Strix Halo.** With 64 GB,
+[Gyro-L](https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-GGUF) keeps its weights in 50.2 GiB of GPU memory and
+stays closer to the original than a standard 4-bit quant that needs 68.2 GiB (KL divergence to the original model on
+held-out text: 0.146 against 0.200 for ggml-org IQ4_NL). With 128 GB, take our larger
+[AP files](https://huggingface.co/agentionai/Qwen3.8-Flash-Next-AP-GGUF): AP-Q4_K_XL needs 67.4 GiB at 0.107. Browse all
+our models on [Hugging Face](https://huggingface.co/agentionai).
+<!-- Figures from the Gyro card's quality chart (held-out set): Gyro-L 0.146 at 50.21 GiB, ggml-org IQ4_NL 0.200 at
+68.21, AP-Q4_K_XL 0.107 at 67.38 (Belay to confirm the Gyro-L / IQ4_NL pair; S13 covers AP-Q4_K_XL); S9 (126B). Hold this lead until Gyro-S has run end to end in the app (box 3 test, fwr
 gyro-beta-appimage); if it hasn't, lead with what runs. -->
 
 ---
@@ -43,7 +46,7 @@ gyro-beta-appimage); if it hasn't, lead with what runs. -->
 - **An engine for one chip.** Not a wrapper around a general-purpose runtime: our own inference engine, written for the
   Strix Halo GPU (gfx1151) and its unified memory, with model files we make for it.
 - **Big models in your memory.** Our Gyro files shrink open models to fit, and the dial shows what fits **before** you
-  download a byte. Inkling 2 Mini runs on any Strix Halo box; Qwen3.8-Flash-Next with its weights in 27.6 GiB.
+  download a byte. Inkling 2 Mini runs on any Strix Halo box; Qwen3.8-Flash-Next as Gyro-L on 64 GB, our AP files on 128 GB.
 - **From a question to a coding agent.** Chat, attach long documents, run what the model writes in a sandbox, or point an
   agent at a folder. It asks before it changes things, unless you've already allowed that kind of change.
 - **An open format.** Gyro files use a published tensor format: [byte-level specification and decoders in C and
