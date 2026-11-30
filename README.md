@@ -48,7 +48,7 @@ gyro-beta-appimage); if it hasn't, lead with what runs. -->
   agent at a folder. It asks before it changes things, unless you've already allowed that kind of change.
 - **Private by default.** Models run on this machine. No account, no telemetry, chats saved here. The API listens on this
   machine only. [What goes over the network](#what-goes-over-the-network) is listed below.
-- **The box is your AI server.** An OpenAI-compatible API for Marshall, your editor and your own scripts.
+- **The box is your AI server.** An OpenAI-compatible API with tool calling, for Marshall, your editor and your own scripts.
 
 ## One dial
 
@@ -128,7 +128,7 @@ changes things unless you've already allowed that kind of change. File edits sta
 </td>
 <td width="50%" valign="top">
 <img src="media/tile-apps.png" alt="Other apps: your tools, your engine" width="100%"><br>
-<b>Your tools, your engine.</b> An OpenAI-compatible API on this machine. Marshall, pi, editors and your own scripts
+<b>Your tools, your engine.</b> An OpenAI-compatible API with tool calling, on this machine. Marshall, pi, editors and your own scripts
 use the model you loaded.
 </td>
 </tr>
@@ -149,7 +149,7 @@ thinking folded away · maths and markdown drawn as they stream.
 
 ## Use it from other apps
 
-The engine serves an OpenAI-compatible API at **`http://127.0.0.1:8090/v1`**, on this machine only.
+The engine serves an OpenAI-compatible API at **`http://127.0.0.1:8090/v1`**, on this machine only, with streaming and tool calling.
 
 **From a terminal**, with [Marshall](https://www.npmjs.com/package/@agentionai/marshall-cli), our coding agent:
 
