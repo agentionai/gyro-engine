@@ -2,6 +2,7 @@
   README of agentionai/gyro-engine (releases now, the code at launch). Wording: Mira's pass (2026-11-30) merged with the
   external review. Remove this block before going public. Open: [LAURENT] name, licence terms (LICENSE.md draft;
   "no reverse engineering" of the binary vs the open format); "No telemetry" and "nothing at start" hold only for builds with app 890f028: the release must carry it.
+  "No ROCm or Vulkan" (badge, Why bullet): hold until the box 3 run passes (no ROCm installed there).
   Media re-shot from the real engine (current set: demo engine, MOCK DATA badge).
 -->
 
@@ -46,7 +47,7 @@ and an AP file have run end to end in the release app (AP Q5 ran in the app on 1
 
 - **An engine for one chip.** Not a wrapper around a general-purpose runtime: our own inference engine, written for the
   Strix Halo GPU (gfx1151) and its unified memory, with model files we make for it. **No ROCm or Vulkan to install:**
-  it talks to the GPU through the Linux kernel driver, and everything else it needs ships inside the app.
+  it talks to the GPU through the kernel's amdgpu driver and ships its own GPU runtime.
 - **Big models in your memory.** Our Gyro files shrink open models to fit, and the dial shows what fits **before** you
   download a byte. Inkling 2 Mini runs on any Strix Halo box; Qwen3.8-Flash-Next as Gyro-L on 64 GB, our AP files on 128 GB.
 - **From a question to a coding agent.** Chat, attach long documents, run what the model writes in a sandbox, or point an
