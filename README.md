@@ -1,7 +1,8 @@
 <!--
   README of agentionai/gyro-engine (releases now, the code at launch). Wording: Mira's pass (2026-11-30) merged with the
   external review. Remove this block before going public. Open: [LAURENT] name, licence terms, what is open, "Built with
-  Marshall"; [BELAY] the size comparison; media re-shot from the real engine (current set: demo engine, MOCK DATA badge).
+  Marshall"; "No telemetry" and "nothing at start" hold only for builds with app 890f028: the release must carry it.
+  Media re-shot from the real engine (current set: demo engine, MOCK DATA badge).
 -->
 
 <p align="center">
@@ -28,9 +29,12 @@
 **Your Strix Halo box, put to work: chat, a coding agent and an API for your tools, on our own engine built for this one
 chip.** No account, no hosted models, no telemetry.
 
-**Qwen3.8-Flash-Next in under 30 GB of memory with [Gyro-S](https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-GGUF),
-where a standard 4-bit quant needs over 100 GB.** [BELAY: S1 27.64 GiB weights vs AP Q4_K_XL 101.1 GB; needs the quality
-row before it goes out] Browse all our models on [Hugging Face](https://huggingface.co/agentionai).
+**Qwen3.8-Flash-Next, a 126B model, on your Strix Halo: [Gyro-S](https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-GGUF)
+keeps its weights in 27.6 GiB of GPU memory, where our 4-bit AP-Q4_K_XL needs 67.4 GiB**, at a measured fidelity cost
+(KL divergence against Q8: 0.435 vs 0.112). The 28.8 GB n-gram table is read from disk. Browse all our models on
+[Hugging Face](https://huggingface.co/agentionai).
+<!-- Ledger S13 (Belay), S9 (126B). Hold this lead until Gyro-S has run end to end in the app (box 3 test, fwr
+gyro-beta-appimage); if it hasn't, lead with what runs. -->
 
 ---
 
@@ -39,7 +43,7 @@ row before it goes out] Browse all our models on [Hugging Face](https://huggingf
 - **An engine for one chip.** Not a wrapper around a general-purpose runtime: our own inference engine, written for the
   Strix Halo GPU (gfx1151) and its unified memory, with model files we make for it.
 - **Big models in your memory.** Our Gyro files shrink open models to fit, and the dial shows what fits **before** you
-  download a byte. Inkling 2 Mini runs on any Strix Halo box; Qwen3.8-Flash-Next in under 30 GB.
+  download a byte. Inkling 2 Mini runs on any Strix Halo box; Qwen3.8-Flash-Next with its weights in 27.6 GiB.
 - **From a question to a coding agent.** Chat, attach long documents, run what the model writes in a sandbox, or point an
   agent at a folder. It asks before it changes things, unless you've already allowed that kind of change.
 - **Private by default.** Models run on this machine. No account, no telemetry, chats saved here. The API listens on this
@@ -139,7 +143,7 @@ thinking folded away · maths and markdown drawn as they stream.
   app: no connections at all).
 - **Model downloads**, when you choose a model: files come from Hugging Face, which sees your IP address like any
   download.
-- **Updates**: running the install line again. The app itself doesn't check unless you turn that on (coming).
+- **Updates**: running the install line again. The app doesn't check for updates.
 - **Tools you add yourself** (MCP servers) can reach the network; their calls ask you first unless you've allowed them.
 - **Links** in answers open in your browser only after you confirm.
 
@@ -166,17 +170,17 @@ The app shows the exact commands for the model you have loaded, with pi and curl
 
 | | |
 |---|---|
-| **Machine** | Ryzen AI Max (Strix Halo, gfx1151 GPU). Other GPUs aren't supported yet. |
+| **Machine** | Ryzen AI Max (Strix Halo, gfx1151 GPU). Other GPUs aren't supported. |
 | **System** | Linux x86_64 with glibc 2.39 or newer (Ubuntu 24.04 or newer, for example) and the amdgpu driver. |
 | **GPU access** | Your user in the `render` group: `sudo usermod -aG render $USER`, then log out and in. The app checks this on first start. |
-| **Memory** | The dial shows which models fit before you download. The biggest ones need the GPU to address most of the memory: the app explains the two kernel parameters that raise it. Your call. |
+| **Memory** | The dial shows which models fit before you download. Inkling 2 Mini fits any Strix Halo box. The biggest ones need the GPU to address most of the memory: the app explains the two kernel parameters that raise it. Your call. |
 | **Disk** | About 8 to 120 GB per model. Parts shared between models download once. |
 | **Optional** | FUSE 2 (`libfuse2t64` on Ubuntu) for a faster start. Without it, it still runs. |
 
 ## Known issues
 
-- **Chromium sandbox on Ubuntu 24.04 and newer:** Ubuntu blocks the user namespaces it needs, so the app starts without
-  it there. Previews and the Python sandbox keep their own isolation (sandboxed frames, no network, no access to the
+- **Chromium sandbox on Ubuntu 24.04 and newer:** Ubuntu blocks the user namespaces it needs, so on those systems the app
+  runs without Chromium's sandbox. Previews and the Python sandbox keep their own isolation (sandboxed frames, no network, no access to the
   app). An optional one-time setup that turns it back on is coming.
 - More in the [changelog](https://github.com/agentionai/gyro-engine/releases).
 
