@@ -179,7 +179,7 @@ The app shows the exact commands for the model you have loaded, with pi and curl
 | | |
 |---|---|
 | **Machine** | Ryzen AI Max (Strix Halo, gfx1151 GPU). Other GPUs aren't supported. |
-| **System** | Linux x86_64 with glibc 2.39 or newer and the kernel's amdgpu driver with its compute interface (`/dev/kfd`). Tested on kernel 7.0 (Ubuntu); the app checks the driver on first start and says what's missing. No ROCm, no Vulkan. |
+| **System** | Linux x86_64 with glibc 2.39 or newer and the kernel's amdgpu driver with its compute interface (`/dev/kfd`). Tested on Ubuntu 26.04 LTS, kernel 7.0 ([details](#tested-setup)); the app checks the driver on first start and says what's missing. No ROCm, no Vulkan. |
 | **GPU access** | Your user in the `render` group: `sudo usermod -aG render $USER`, then log out and in. The app checks this on first start. |
 | **Memory** | The dial shows which models fit before you download. Inkling 2 Mini fits any Strix Halo box. The biggest ones need the GPU to address most of the memory: the app explains the two kernel parameters that raise it. Your call. |
 | **Disk** | About 8 to 120 GB per model. Parts shared between models download once. |
@@ -194,15 +194,19 @@ The app shows the exact commands for the model you have loaded, with pi and curl
 
 ## Tested setup
 
-We test on **Ubuntu 26.04 LTS with Linux kernel 7.0** and the amdgpu driver that comes with it. That's the setup to use
-if you want the fewest surprises. Other distributions and kernels may well work, but we haven't tried them yet.
+We test on **Ubuntu 26.04 LTS with Linux kernel 7.0** and the amdgpu driver that comes with it. If you're setting up a box
+for it, that's the surest route. Other distributions and kernels may well work, but we haven't tried them yet.
 
-- Check your kernel with `uname -r`. Nothing extra to install: no ROCm, no Vulkan, no DKMS driver.
+| Distribution | Kernel | Boxes | Status |
+|---|---|---:|---|
+| Ubuntu 26.04 LTS | 7.0 | 3 | Tested by us |
+
+- To see which kernel you have: `uname -r`. Nothing extra to install: no ROCm, no Vulkan, no DKMS driver.
 - On first start the app checks the GPU driver, its compute interface (`/dev/kfd`) and your access to it, and tells you
   what to change.
 - On another distribution or kernel? Tell us how it went, working or not, in a
   [results issue](https://github.com/agentionai/gyro-engine/issues/new?template=results.yml) with your `uname -r`.
-  That's how this list grows.
+  We add it to the table above, marked "Reported by testers".
 
 ## Feedback
 
