@@ -1,0 +1,21 @@
+name: Something broke
+description: A crash, an error, a wrong answer from the app, an install that failed.
+labels: [beta, problem]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you saw.
+    validations: { required: true }
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: In the app, Settings → Advanced → Copy diagnostics, and paste here. It holds versions, the machine check and the last error, never your chats.
+      render: text
+  - type: input
+    id: system
+    attributes:
+      label: Machine and system
+      placeholder: e.g. GMKtec EVO-X2 128 GB, Ubuntu 26.04

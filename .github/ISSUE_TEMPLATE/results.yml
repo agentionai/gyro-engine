@@ -1,0 +1,26 @@
+name: My results
+description: Share what you run and how fast. Public, so others with the same box can compare.
+labels: [results]
+body:
+  - type: input
+    id: machine
+    attributes:
+      label: Machine
+      placeholder: e.g. Framework Desktop 128 GB, power mode balanced
+    validations: { required: true }
+  - type: input
+    id: model
+    attributes:
+      label: Model and context
+      placeholder: e.g. Qwen3.8-Flash-Next Gyro-S, 32K
+    validations: { required: true }
+  - type: textarea
+    id: numbers
+    attributes:
+      label: Numbers
+      description: Writing and reading speed from the Monitor, load time, anything else you measured. Screenshots welcome.
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      placeholder: Settings → About

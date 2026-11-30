@@ -1,17 +1,15 @@
 <!--
-  README of agentionai/gyro-engine (releases now, the code at launch). Open: the app name (working name "Gyro Engine")
-  and the licence line.
-  Media: media/ is made by `npm run shots` + `npm run readme-art` in the app (agention-gyro-inference/app). The current
-  set comes from the demo engine (MOCK DATA badge, invented speeds): re-shoot from the real engine before this repo goes
-  public (GYRO_SHOTS_ENGINE, through fwr). Speeds: none on this page until they are in the claims ledger (Belay); copy
-  check by Mira.
+  README of agentionai/gyro-engine (releases now, the code at launch). Wording: Mira's pass (2026-11-30) merged with the
+  external review. Remove this block before going public. Open: [LAURENT] name, licence terms, what is open, "Built with
+  Marshall"; [BELAY] the size comparison; media re-shot from the real engine (current set: demo engine, MOCK DATA badge).
 -->
 
 <p align="center">
-  <img src="media/hero.png" alt="Gyro Engine. Turn. Press. Talk. Big open models at full speed on your own machine." width="100%">
+  <img src="media/hero.png" alt="Gyro Engine: our own inference engine and app for Strix Halo. Chat, code and serve open models on your own machine." width="100%">
 </p>
 
 <p align="center">
+  <a href="#why-gyro-engine"><b>Why</b></a> &nbsp;·&nbsp;
   <a href="#install"><b>Install</b></a> &nbsp;·&nbsp;
   <a href="#whats-inside"><b>What's inside</b></a> &nbsp;·&nbsp;
   <a href="#use-it-from-other-apps"><b>Other apps</b></a> &nbsp;·&nbsp;
@@ -23,18 +21,38 @@
   <img alt="Public beta" src="https://img.shields.io/badge/status-public%20beta-ffb020?style=flat-square&labelColor=111110">
   <img alt="Linux x86_64" src="https://img.shields.io/badge/linux-x86__64-f4efe4?style=flat-square&labelColor=111110">
   <img alt="GPU gfx1151" src="https://img.shields.io/badge/gpu-gfx1151-ff6b2c?style=flat-square&labelColor=111110">
-  <img alt="Local only" src="https://img.shields.io/badge/runs-100%25%20local-34d399?style=flat-square&labelColor=111110">
+  <img alt="Models run locally" src="https://img.shields.io/badge/models-run%20locally-34d399?style=flat-square&labelColor=111110">
+  <img alt="No account" src="https://img.shields.io/badge/account-none-34d399?style=flat-square&labelColor=111110">
 </p>
+
+**Your Strix Halo box, put to work: chat, a coding agent and an API for your tools, on our own engine built for this one
+chip.** No account, no hosted models, no telemetry.
+
+**Qwen3.8-Flash-Next in under 30 GB of memory with [Gyro-S](https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-GGUF),
+where a standard 4-bit quant needs over 100 GB.** [BELAY: S1 27.64 GiB weights vs AP Q4_K_XL 101.1 GB; needs the quality
+row before it goes out] Browse all our models on [Hugging Face](https://huggingface.co/agentionai).
 
 ---
 
-## One dial. Every model.
+## Why Gyro Engine
 
-Spin the outer ring to pick a model, the inner ring to pick how much it reads at once, press the centre. The dial shows
-what fits in your memory **before** you download a single byte.
+- **An engine for one chip.** Not a wrapper around a general-purpose runtime: our own inference engine, written for the
+  Strix Halo GPU (gfx1151) and its unified memory, with model files we make for it.
+- **Big models in your memory.** Our Gyro files shrink open models to fit, and the dial shows what fits **before** you
+  download a byte. Inkling 2 Mini runs on any Strix Halo box; Qwen3.8-Flash-Next in under 30 GB.
+- **From a question to a coding agent.** Chat, attach long documents, run what the model writes in a sandbox, or point an
+  agent at a folder. It asks before it changes things, unless you've already allowed that kind of change.
+- **Private by default.** Models run on this machine. No account, no telemetry, chats saved here. The API listens on this
+  machine only. [What goes over the network](#what-goes-over-the-network) is listed below.
+- **The box is your AI server.** An OpenAI-compatible API for Marshall, your editor and your own scripts.
+
+## One dial
+
+Spin the outer ring to pick a model, the inner ring to pick how much it reads at once, and press the centre. The dial
+shows what fits in your memory before anything downloads.
 
 <p align="center">
-  <img src="media/dial.webp" alt="The dial: rings spin up, the outer ring picks a model family, the inner ring the context" width="840">
+  <img src="media/dial.webp" alt="The dial: the outer ring picks a model, the inner ring the context size" width="840">
 </p>
 
 ## Install
@@ -43,14 +61,25 @@ what fits in your memory **before** you download a single byte.
 curl -fsSL https://github.com/agentionai/gyro-engine/releases/latest/download/install.sh | sh
 ```
 
-That's it. One line, **no sudo**, everything inside your home folder. The installer is short and
-[readable](https://github.com/agentionai/gyro-engine/releases/latest/download/install.sh):
+The installer needs no sudo and works inside your home folder. It's short; read it first if you like:
 
-1. **Checks** the machine: Linux x86_64, a gfx1151 GPU, access to it.
-2. **Downloads** the AppImage and verifies its SHA-256 against the release manifest.
+```sh
+curl -fsSLO https://github.com/agentionai/gyro-engine/releases/latest/download/install.sh
+less install.sh
+sh install.sh
+```
+
+What it does:
+
+1. **Checks** the machine: Linux x86_64, a gfx1151 GPU, and that your user can use it.
+2. **Downloads** the AppImage from this repo's releases and checks its SHA-256 against the release manifest.
 3. **Installs** to `~/.local/share/gyro-engine/app`, adds `gyro-engine` to `~/.local/bin` and a menu entry.
 
-It downloads the manifest and the AppImage, and sends nothing about you or your machine.
+It downloads the manifest and the AppImage from GitHub, nothing else, and reports nothing back. The checksum guards
+against a broken download; signed releases come later.
+
+Two one-time steps need sudo, and the app tells you when: adding your user to the `render` group, and (for the biggest
+models) the GPU memory kernel settings.
 
 <table>
 <tr><td><b>Update</b></td><td>Run the same line again. The previous version stays, so you can go back.</td></tr>
@@ -59,15 +88,16 @@ It downloads the manifest and the AppImage, and sends nothing about you or your 
 <tr><td><b>By hand</b></td><td>Download the <code>.AppImage</code> from <a href="https://github.com/agentionai/gyro-engine/releases">Releases</a>, check it against its <code>.sha256</code>, <code>chmod +x</code>, run.</td></tr>
 </table>
 
-<p align="center"><img src="media/facts.png" alt="0 bytes of your chats leave the machine. 1 line to install. /v1 OpenAI-compatible API. Several models side by side." width="100%"></p>
+<p align="center"><img src="media/facts.png" alt="Models run locally. 1 line to install. /v1 OpenAI-compatible API. No account." width="100%"></p>
 
 ## What's inside
 
 ### Ask for it. Watch it run.
 
 Ask for a three.js scene, a chart or a React component and it runs **right next to the answer**, in a sandbox with no
-network. Python runs offline too, for calculations and plots. Ask for a change and the model rewrites only the lines
-that change.
+network access: three.js, d3 and React ship inside the app, nothing loads from a CDN. Python runs in a WebAssembly
+sandbox inside the app, offline, and sees only the documents you attached to that chat. Ask for a change and the model
+can send just the changed lines instead of rewriting the whole thing.
 
 <p align="center">
   <img src="media/chat.webp" alt="A prompt is typed, the answer streams in, and a three.js gyro spins in the preview pane" width="100%">
@@ -81,14 +111,15 @@ that change.
 </td>
 <td width="50%" valign="top">
 <img src="media/tile-agent.png" alt="Agent in a folder: it plans, it edits, you approve" width="100%"><br>
-<b>A coding agent with brakes.</b> Point it at a folder: it plans, shows a card for every read, edit and command, and
-waits for your OK before it changes anything.
+<b>A coding agent with brakes.</b> Point it at a folder: it plans, shows a card for each step, and asks before it
+changes things unless you've already allowed that kind of change. File edits stay inside the folder. Commands it runs
+(after asking) run on your machine with your user's permissions.
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<img src="media/tile-monitor.png" alt="Monitor: every token, every watt" width="100%"><br>
-<b>Nothing hidden.</b> What's loaded, how fast it writes, memory, package power, temperatures and fans, live. Press
+<img src="media/tile-monitor.png" alt="Monitor: speed, memory, power and temperatures" width="100%"><br>
+<b>Nothing hidden.</b> What's loaded, how fast it writes, memory, package power and temperatures, live (fans on supported boards). Press
 <kbd>a</kbd> for the ambient view on a second screen.
 </td>
 <td width="50%" valign="top">
@@ -100,7 +131,17 @@ use the model you loaded.
 </table>
 
 **And more:** long documents (attach a PDF and see how much of the context it takes) · MCP servers and Agent Skills ·
-several models loaded side by side · thinking folded away · maths and markdown drawn as they stream.
+thinking folded away · maths and markdown drawn as they stream.
+
+## What goes over the network
+
+- **Nothing at start or while idle.** No telemetry, no account, no background requests (checked with `strace` on the
+  app: no connections at all).
+- **Model downloads**, when you choose a model: files come from Hugging Face, which sees your IP address like any
+  download.
+- **Updates**: running the install line again. The app itself doesn't check unless you turn that on (coming).
+- **Tools you add yourself** (MCP servers) can reach the network; their calls ask you first unless you've allowed them.
+- **Links** in answers open in your browser only after you confirm.
 
 ## Use it from other apps
 
@@ -132,19 +173,33 @@ The app shows the exact commands for the model you have loaded, with pi and curl
 | **Disk** | About 8 to 120 GB per model. Parts shared between models download once. |
 | **Optional** | FUSE 2 (`libfuse2t64` on Ubuntu) for a faster start. Without it, it still runs. |
 
+## Known issues
+
+- **Chromium sandbox on Ubuntu 24.04 and newer:** Ubuntu blocks the user namespaces it needs, so the app starts without
+  it there. Previews and the Python sandbox keep their own isolation (sandboxed frames, no network, no access to the
+  app). An optional one-time setup that turns it back on is coming.
+- More in the [changelog](https://github.com/agentionai/gyro-engine/releases).
+
 ## Feedback
 
-This is a beta: tell us what breaks. In the app, **Settings → Advanced → Copy diagnostics** and paste it with what you
-were doing. Diagnostics hold versions, the machine check and the last error, never your chats.
+This is a beta: tell us what breaks, and what works.
+
+- **Problems:** open an [issue](https://github.com/agentionai/gyro-engine/issues/new/choose). In the app,
+  **Settings → Advanced → Copy diagnostics** and paste it in. Diagnostics hold versions, the machine check and the last
+  error, never your chats.
+- **Your results:** we'd love to see them. Post your machine, model and speeds as a
+  [results issue](https://github.com/agentionai/gyro-engine/issues/new?template=results.yml), or share them on X.
 
 ## Built with
 
-[Marshall](https://www.npmjs.com/package/@agentionai/marshall-cli) and
-[@agentionai/agents](https://www.npmjs.com/package/@agentionai/agents), Electron and Preact. Every component and its
-licence is listed in the app under **About → Licences**.
+Electron and Preact; the agent comes from [@agentionai/agents](https://www.npmjs.com/package/@agentionai/agents).
+[LAURENT: "Built with Marshall" yes/no] Every component and its licence is listed in the app under **About → Licences**.
 
 ## Licence
 
-To be decided before launch. Models keep their own licences.
+The beta is free to use. **Source code isn't published yet:** this repo holds the releases and documentation. The
+binary is under the [beta licence](LICENSE.md): free to use and evaluate, no redistribution of the binary, no warranty.
+[LAURENT: what is open today, e.g. the file format or the decoder, with links] Models keep their own licences, linked
+from each model's page.
 
-<p align="center"><br><sub>Made by agentionai · runs on your machine, stays on your machine</sub></p>
+<p align="center"><br><sub>Made by AgentionAI · models run on your machine · no account</sub></p>
