@@ -31,9 +31,9 @@ chip.** No account, no hosted models, no telemetry.
 
 **Qwen3.8-Flash-Next, a 126B model, on your Strix Halo: [Gyro-S](https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-GGUF)
 keeps its weights in 27.6 GiB of GPU memory, where our 4-bit AP-Q4_K_XL needs 67.4 GiB**, at a measured fidelity cost
-(KL divergence against Q8: 0.435 vs 0.112). The 28.8 GB n-gram table is read from disk. Browse all our models on
+(KL divergence to the original model on held-out text: 0.331 vs 0.107). The 28.8 GB n-gram table is read from disk. Browse all our models on
 [Hugging Face](https://huggingface.co/agentionai).
-<!-- Ledger S13 (Belay), S9 (126B). Hold this lead until Gyro-S has run end to end in the app (box 3 test, fwr
+<!-- Ledger S13 (Belay, ec0194d; the card's held-out figures, Gyro-S v2; use 0.401 if this ever points at v1), S9 (126B). Hold this lead until Gyro-S has run end to end in the app (box 3 test, fwr
 gyro-beta-appimage); if it hasn't, lead with what runs. -->
 
 ---
