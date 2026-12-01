@@ -144,10 +144,6 @@ network access: three.js, d3 and React ship inside the app, nothing loads from a
 sandbox inside the app, offline, and sees only the documents you attached to that chat. Ask for a change and the model
 can send just the changed lines instead of rewriting the whole thing.
 
-<p align="center">
-  <img src="media/chat.webp" alt="A prompt is typed, the answer streams in, and a three.js gyro spins in the preview pane" width="100%">
-</p>
-
 <table>
 <tr>
 <td width="50%" valign="top">
@@ -163,7 +159,6 @@ changes things unless you've already allowed that kind of change. File edits sta
 </tr>
 <tr>
 <td width="50%" valign="top">
-<img src="media/tile-monitor.png" alt="Monitor: speed, memory, power and temperatures" width="100%"><br>
 <b>Nothing hidden.</b> What's loaded, how fast it writes, memory, package power and temperatures, live (fans on supported boards). Press
 <kbd>a</kbd> for the ambient view on a second screen.
 </td>
