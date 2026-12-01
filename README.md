@@ -1,11 +1,3 @@
-<!--
-  README of agentionai/gyro-engine (releases now, the code at launch). Wording: Mira's pass (2026-11-30) merged with the
-  external review. Remove this block before going public. Open: [LAURENT] name, licence terms (LICENSE.md draft;
-  "no reverse engineering" of the binary vs the open format); "No telemetry" and "nothing at start" hold only for builds with app 890f028: the release must carry it.
-  "No ROCm or Vulkan" (badge, Why bullet): hold until the box 3 run passes (no ROCm installed there).
-  Media re-shot from the real engine (current set: demo engine, MOCK DATA badge).
--->
-
 <p align="center">
   <img src="media/hero.png" alt="Gyro Engine: our own inference engine and app for Strix Halo. Chat, code and serve open models on your own machine." width="100%">
 </p>
@@ -33,14 +25,18 @@
 chip.** No account, no hosted models, no telemetry.
 
 **Qwen3.8-Flash-Next, a 126B model, on your Strix Halo.** With 64 GB of unified memory,
-[Gyro-L](https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-GGUF) keeps its weights in 50.2 GiB of GPU memory and
-stays closer to the original than a standard 4-bit quant that needs 68.2 GiB (KL divergence to the original model on
-held-out text: 0.146 against 0.200 for ggml-org IQ4_NL). With 128 GB, take our larger
-[AP files](https://huggingface.co/agentionai/Qwen3.8-Flash-Next-AP-GGUF): AP-Q4_K_XL needs 67.4 GiB at 0.107. Browse all
-our models on [Hugging Face](https://huggingface.co/agentionai).
-<!-- Figures from the Gyro card's quality chart (held-out set): Gyro-L 0.146 at 50.21 GiB, ggml-org IQ4_NL 0.200 at
-68.21, AP-Q4_K_XL 0.107 at 67.38 (ledger Q2c, agention-quant d258b5a: same set and Q8 reference, n-gram table excluded on all three); S9 (126B). Hold this lead until Gyro-L
-and an AP file have run end to end in the release app (AP Q5 ran in the app on 11-30; box 3 tonight tests Gyro-S). -->
+[Gyro-L](https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-GGUF) fits, and its answers stay closer to the
+original model's than a standard 4-bit version's (ggml-org IQ4_NL), which needs more than 64 GB for its weights alone. With 128 GB, our larger
+[AP files](https://huggingface.co/agentionai/Qwen3.8-Flash-Next-AP-GGUF) come closer still. Browse all our models on
+[Hugging Face](https://huggingface.co/agentionai).
+
+<details><summary>The numbers</summary>
+
+GPU memory for the weights, and KL divergence to the original model on held-out text (lower is closer):
+Gyro-L 50.2 GiB (53.9 GB) at 0.146; ggml-org IQ4_NL (a standard 4-bit quant) 68.2 GiB (73.2 GB) at 0.200; AP-Q4_K_XL
+67.4 GiB (72.4 GB) at 0.107.
+
+</details>
 
 ---
 
@@ -96,7 +92,7 @@ models) the GPU memory kernel settings.
 
 <table>
 <tr><td><b>Update</b></td><td>Run the same line again. The previous version stays, so you can go back.</td></tr>
-<tr><td><b>Pin a version</b></td><td><code>curl -fsSL …/install.sh | sh -s -- --version 0.1.0-beta.10</code></td></tr>
+<tr><td><b>Pin a version</b></td><td><code>curl -fsSL …/install.sh | sh -s -- --version 0.1.0-beta.11</code></td></tr>
 <tr><td><b>Uninstall</b></td><td><code>… | sh -s -- --uninstall</code> keeps your models, chats and settings; <code>--purge</code> removes them too.</td></tr>
 <tr><td><b>By hand</b></td><td>Download the <code>.AppImage</code> from <a href="https://github.com/agentionai/gyro-engine/releases">Releases</a>, check it against its <code>.sha256</code>, <code>chmod +x</code>, run.</td></tr>
 </table>
@@ -116,7 +112,7 @@ docker run -d --name gyro-engine --restart unless-stopped \
   -v "$HOME/.local/share/gyro-engine:$HOME/.local/share/gyro-engine" \
   -v "$HOME/.config/gyro-engine:$HOME/.config/gyro-engine" \
   -v "$HOME/.cache/gyro-engine:$HOME/.cache/gyro-engine" \
-  ghcr.io/agentionai/gyro-engine:0.1.0-beta.10
+  ghcr.io/agentionai/gyro-engine:0.1.0-beta.11
 
 docker logs gyro-engine | grep "on your network"
 ```
@@ -133,6 +129,53 @@ names.
 - **Update:** `docker pull` the new tag, then `docker rm -f gyro-engine` and run again. Your data stays.
 
 The installer above tells you when a machine has no desktop and points you here.
+
+#### Locked down
+
+The engine doesn't need much. It runs with a read-only container filesystem, every Linux capability dropped, no
+privilege escalation, and access to only two GPU device files. If you like to know exactly what a program can touch,
+this is the setup for you.
+
+```sh
+mkdir -p ~/.local/share/gyro-engine ~/.config/gyro-engine ~/.cache/gyro-engine
+docker run -d --name gyro-engine --restart unless-stopped \
+  --network host --user "$(id -u):$(id -g)" \
+  --read-only --cap-drop ALL --security-opt no-new-privileges \
+  --device /dev/kfd --device /dev/dri/renderD128 \
+  --group-add "$(getent group render | cut -d: -f3)" \
+  -e HOME="$HOME" -e USER="$USER" \
+  -v "$HOME/.local/share/gyro-engine:$HOME/.local/share/gyro-engine" \
+  -v "$HOME/.config/gyro-engine:$HOME/.config/gyro-engine" \
+  -v "$HOME/.cache/gyro-engine:$HOME/.cache/gyro-engine" \
+  -v /data/models:/data/models:ro \
+  ghcr.io/agentionai/gyro-engine:0.1.0-beta.11
+```
+
+What each part does:
+
+- `--read-only`: the container's own filesystem can't be written. Only the three gyro-engine folders you mount
+  (settings, conversations, downloads) are writable.
+- `--cap-drop ALL` and `no-new-privileges`: no extra Linux privileges, and no way to gain them.
+- `/dev/kfd` and one render node: the GPU and nothing else. No video group, not all of `/dev/dri`.
+- `/data/models:ro`: your existing models, read-only. Change the path to your own folder.
+
+**No network at all.** Swap `--network host` for `--network none` and the engine still loads and answers. Nothing
+inside the container can reach the internet. Nothing outside it can reach the engine either, so this suits offline
+batch work run through `docker exec`, for example:
+
+```sh
+docker exec gyro-engine node -e "fetch('http://127.0.0.1:8090/v1/models').then(r => r.text()).then(console.log)"
+```
+
+The interface and the API aren't reachable from your browser or other computers.
+
+Good to know:
+
+- Models must already be on disk. With `--network none`, nothing downloads. With `--network host`, downloads still
+  work and go to `~/.local/share/gyro-engine`.
+- A mounted models folder must hold the files themselves. Links that point outside the mounted folders don't work
+  inside the container.
+- `renderD128` is the usual name. On a machine with more than one GPU, check yours with `ls /dev/dri`.
 
 <p align="center"><img src="media/facts.png" alt="Models run locally. 1 line to install. /v1 OpenAI-compatible API. No account." width="100%"></p>
 
@@ -198,8 +241,8 @@ desktop app it answers on this machine only.
 
 **From other computers**, with the [Docker image](#docker-headless-machines): use the box's address, e.g.
 `http://192.168.1.20:8090/v1`. Other computers can chat and list models; loading models and downloads stay with the box.
-To require a key from them, add `-e GYRO_API_KEY=<a long random string>` to the `docker run` command; they then send
-`Authorization: Bearer <key>`. Web pages in a browser can't use it either way.
+A key is optional, and recommended on a home network: add `-e GYRO_API_KEY=<a long random string>` to the `docker run`
+command, and they send `Authorization: Bearer <key>`. Web pages in a browser can't use it either way.
 
 **From a terminal**, with [Marshall](https://www.npmjs.com/package/@agentionai/marshall-cli), our coding agent:
 
@@ -233,11 +276,14 @@ The app shows the exact commands for the model you have loaded, with pi and curl
 - **Chromium sandbox on Ubuntu 24.04 and newer:** Ubuntu blocks the user namespaces it needs, so on those systems the app
   runs without Chromium's sandbox. Previews and the Python sandbox keep their own isolation (sandboxed frames, no network, no access to the
   app). An optional one-time setup that turns it back on is coming.
-- One model is loaded at a time.
-- Images can't be read yet: the engine has no vision support.
 - No update check inside the app yet: run the install line again to update.
-- The desktop app is for this machine only. To use it from other computers, run [the Docker image](#docker-headless-machines).
 - More in the [changelog](https://github.com/agentionai/gyro-engine/releases).
+
+## Not in this beta
+
+- One model at a time: loading another replaces it.
+- Reading images: the engine has no vision support yet.
+- The desktop app is for this machine. To use it from other computers, run [the Docker image](#docker-headless-machines).
 
 ## Tested setup
 
