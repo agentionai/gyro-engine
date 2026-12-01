@@ -16,7 +16,8 @@
   <a href="#whats-inside"><b>What's inside</b></a> &nbsp;·&nbsp;
   <a href="#use-it-from-other-apps"><b>Other apps</b></a> &nbsp;·&nbsp;
   <a href="#what-you-need"><b>What you need</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/agentionai/gyro-engine/releases"><b>Releases</b></a>
+  <a href="https://github.com/agentionai/gyro-engine/releases"><b>Releases</b></a> &nbsp;·&nbsp;
+  <a href="#support"><b>Support</b></a>
 </p>
 
 <p align="center">
@@ -264,6 +265,12 @@ This is a beta: tell us what breaks, and what works.
 - **Your results:** we'd love to see them. Post your machine, model and speeds as a
   [results issue](https://github.com/agentionai/gyro-engine/issues/new?template=results.yml), or share them on X.
 
+## Support
+
+The beta is free. If it puts your Strix Halo box to good use, you can
+[buy me a coffee](https://buymeacoffee.com/agentionai) or some GPU time. AgentionAI is a one-person team, and it
+pays for the testing and benchmarking.
+
 ## Built with
 
 [Marshall](https://www.npmjs.com/package/@agentionai/marshall-cli) and
@@ -276,4 +283,4 @@ binary is under the [beta licence](LICENSE.md): free to use and evaluate, no red
 **What is open:** the [Gyro tensor format](https://gitlab.com/agentionai-group/agention-gyro): its byte-level specification, a C and a Python
 decoder and a reference encoder, under Apache-2.0. Models keep their own licences, linked from each model's page.
 
-<p align="center"><br><sub>Made by AgentionAI · models run on your machine · no account</sub></p>
+<p align="center"><br><sub>Made by AgentionAI · models run on your machine · no account · <a href="https://buymeacoffee.com/agentionai">buy me a coffee</a></sub></p>
