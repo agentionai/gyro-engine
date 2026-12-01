@@ -190,6 +190,11 @@ The app shows the exact commands for the model you have loaded, with pi and curl
 - **Chromium sandbox on Ubuntu 24.04 and newer:** Ubuntu blocks the user namespaces it needs, so on those systems the app
   runs without Chromium's sandbox. Previews and the Python sandbox keep their own isolation (sandboxed frames, no network, no access to the
   app). An optional one-time setup that turns it back on is coming.
+- One model is loaded at a time.
+- Thinking can't be switched off on Flash-Next yet.
+- Images can't be read yet: the engine has no vision support.
+- No update check inside the app yet: run the install line again to update.
+- Opening the app from another computer needs an SSH tunnel for now.
 - More in the [changelog](https://github.com/agentionai/gyro-engine/releases).
 
 ## Tested setup
