@@ -95,10 +95,43 @@ models) the GPU memory kernel settings.
 
 <table>
 <tr><td><b>Update</b></td><td>Run the same line again. The previous version stays, so you can go back.</td></tr>
-<tr><td><b>Pin a version</b></td><td><code>curl -fsSL …/install.sh | sh -s -- --version 0.1.0-beta.1</code></td></tr>
+<tr><td><b>Pin a version</b></td><td><code>curl -fsSL …/install.sh | sh -s -- --version 0.1.0-beta.7</code></td></tr>
 <tr><td><b>Uninstall</b></td><td><code>… | sh -s -- --uninstall</code> keeps your models, chats and settings; <code>--purge</code> removes them too.</td></tr>
 <tr><td><b>By hand</b></td><td>Download the <code>.AppImage</code> from <a href="https://github.com/agentionai/gyro-engine/releases">Releases</a>, check it against its <code>.sha256</code>, <code>chmod +x</code>, run.</td></tr>
 </table>
+
+### Docker (headless machines)
+
+On a box without a desktop, or if you'd rather not install an AppImage, run the same engine and interface in a
+container. Open it from any computer on your home network. You need Docker Engine (not Docker Desktop).
+
+```sh
+mkdir -p ~/.local/share/gyro-engine ~/.config/gyro-engine ~/.cache/gyro-engine
+docker run -d --name gyro-engine --restart unless-stopped \
+  --network host --user "$(id -u):$(id -g)" \
+  --device /dev/kfd --device /dev/dri \
+  --group-add "$(getent group render | cut -d: -f3)" --group-add "$(getent group video | cut -d: -f3)" \
+  -e HOME="$HOME" -e USER="$USER" \
+  -v "$HOME/.local/share/gyro-engine:$HOME/.local/share/gyro-engine" \
+  -v "$HOME/.config/gyro-engine:$HOME/.config/gyro-engine" \
+  -v "$HOME/.cache/gyro-engine:$HOME/.cache/gyro-engine" \
+  ghcr.io/agentionai/gyro-engine:0.1.0-beta.7
+
+docker logs gyro-engine | grep "on your network"
+```
+
+Open one of the addresses it prints, for example `http://192.168.1.20:8091/?t=…`, and bookmark it. The `t=` part is your
+key: without it nobody else on the network gets in. The `.local` name it also prints works where your network resolves
+names.
+
+- **It runs as you.** Models, settings and chats land in the same folders as the desktop app, owned by you.
+- **It sees only what you mount.** To let the coding agent work in a folder, add `-v "$HOME/code/x:$HOME/code/x"`.
+- **On your home network:** the interface on port 8091 (with the key) and the API on port 8090 (see
+  [Use it from other apps](#use-it-from-other-apps)). It's plain HTTP, so use it on a network you trust. To keep both on
+  the box only, add `-e GYRO_LISTEN=127.0.0.1`.
+- **Update:** `docker pull` the new tag, then `docker rm -f gyro-engine` and run again. Your data stays.
+
+The installer above tells you when a machine has no desktop and points you here.
 
 <p align="center"><img src="media/facts.png" alt="Models run locally. 1 line to install. /v1 OpenAI-compatible API. No account." width="100%"></p>
 
@@ -154,10 +187,18 @@ thinking folded away · maths and markdown drawn as they stream.
 - **Updates**: running the install line again. The app doesn't check for updates.
 - **Tools you add yourself** (MCP servers) can reach the network; their calls ask you first unless you've allowed them.
 - **Links** in answers open in your browser only after you confirm.
+- **Incoming, Docker image only:** the interface and the API listen on your home network (see
+  [Docker](#docker-headless-machines)). The desktop app listens on this machine only.
 
 ## Use it from other apps
 
-The engine serves an OpenAI-compatible API at **`http://127.0.0.1:8090/v1`**, on this machine only, with streaming and tool calling.
+The engine serves an OpenAI-compatible API at **`http://127.0.0.1:8090/v1`**, with streaming and tool calling. In the
+desktop app it answers on this machine only.
+
+**From other computers**, with the [Docker image](#docker-headless-machines): use the box's address, e.g.
+`http://192.168.1.20:8090/v1`. Other computers can chat and list models; loading models and downloads stay with the box.
+To require a key from them, add `-e GYRO_API_KEY=<a long random string>` to the `docker run` command; they then send
+`Authorization: Bearer <key>`. Web pages in a browser can't use it either way.
 
 **From a terminal**, with [Marshall](https://www.npmjs.com/package/@agentionai/marshall-cli), our coding agent:
 
@@ -183,6 +224,7 @@ The app shows the exact commands for the model you have loaded, with pi and curl
 | **GPU access** | Your user in the `render` group: `sudo usermod -aG render $USER`, then log out and in. The app checks this on first start. |
 | **Memory** | The dial shows which models fit before you download. Inkling 2 Mini fits any Strix Halo box. The biggest ones need the GPU to address most of the memory: the app explains the two kernel parameters that raise it. Your call. |
 | **Disk** | About 8 to 120 GB per model. Parts shared between models download once. |
+| **Or Docker** | Docker Engine on the same kind of machine, for [the container](#docker-headless-machines). |
 | **Optional** | FUSE 2 (`libfuse2t64` on Ubuntu) for a faster start. Without it, it still runs. |
 
 ## Known issues
@@ -191,10 +233,9 @@ The app shows the exact commands for the model you have loaded, with pi and curl
   runs without Chromium's sandbox. Previews and the Python sandbox keep their own isolation (sandboxed frames, no network, no access to the
   app). An optional one-time setup that turns it back on is coming.
 - One model is loaded at a time.
-- Thinking can't be switched off on Flash-Next yet.
 - Images can't be read yet: the engine has no vision support.
 - No update check inside the app yet: run the install line again to update.
-- Opening the app from another computer needs an SSH tunnel for now.
+- The desktop app is for this machine only. To use it from other computers, run [the Docker image](#docker-headless-machines).
 - More in the [changelog](https://github.com/agentionai/gyro-engine/releases).
 
 ## Tested setup
