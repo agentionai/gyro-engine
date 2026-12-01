@@ -1,11 +1,9 @@
-<!-- DRAFT for Laurent: interim beta terms, not legal advice; replace with the real licence before or at launch. -->
-
 # Gyro Engine beta licence
 
 Copyright © 2026 AgentionAI. All rights reserved, except as granted below.
 
-This licence covers the Gyro Engine beta releases published in this repository (the AppImage and the files inside it,
-"the software"). Third-party components inside the software keep their own licences, listed in the app under
+This licence covers the Gyro Engine beta releases published in this repository and its container image (the AppImage,
+the Docker image and the files inside them, "the software"). Third-party components inside the software keep their own licences, listed in the app under
 About → Licences and in `THIRD_PARTY_NOTICES.txt`. Models you download keep their own licences.
 
 1. **Use.** You may install and use the software, free of charge, on machines you own or control, for personal,
