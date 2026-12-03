@@ -92,7 +92,7 @@ models) the GPU memory kernel settings.
 
 <table>
 <tr><td><b>Update</b></td><td>Run the same line again. The previous version stays, so you can go back.</td></tr>
-<tr><td><b>Pin a version</b></td><td><code>curl -fsSL …/install.sh | sh -s -- --version 0.1.0-beta.14</code></td></tr>
+<tr><td><b>Pin a version</b></td><td><code>curl -fsSL …/install.sh | sh -s -- --version 0.1.0-beta.16</code></td></tr>
 <tr><td><b>Uninstall</b></td><td><code>… | sh -s -- --uninstall</code> keeps your models, chats and settings; <code>--purge</code> removes them too.</td></tr>
 <tr><td><b>By hand</b></td><td>Download the <code>.AppImage</code> from <a href="https://github.com/agentionai/gyro-engine/releases">Releases</a>, check it against its <code>.sha256</code>, <code>chmod +x</code>, run.</td></tr>
 </table>
@@ -112,7 +112,7 @@ docker run -d --name gyro-engine --restart unless-stopped \
   -v "$HOME/.local/share/gyro-engine:$HOME/.local/share/gyro-engine" \
   -v "$HOME/.config/gyro-engine:$HOME/.config/gyro-engine" \
   -v "$HOME/.cache/gyro-engine:$HOME/.cache/gyro-engine" \
-  ghcr.io/agentionai/gyro-engine:0.1.0-beta.14
+  ghcr.io/agentionai/gyro-engine:0.1.0-beta.16
 
 docker logs gyro-engine | grep "on your network"
 ```
@@ -148,7 +148,7 @@ docker run -d --name gyro-engine --restart unless-stopped \
   -v "$HOME/.config/gyro-engine:$HOME/.config/gyro-engine" \
   -v "$HOME/.cache/gyro-engine:$HOME/.cache/gyro-engine" \
   -v /data/models:/data/models:ro \
-  ghcr.io/agentionai/gyro-engine:0.1.0-beta.14
+  ghcr.io/agentionai/gyro-engine:0.1.0-beta.16
 ```
 
 What each part does:
