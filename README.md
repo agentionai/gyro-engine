@@ -259,6 +259,14 @@ npm i @agentionai/agents
 
 The app shows the exact commands for the model you have loaded, with pi and curl, in **Settings → Use with other apps**.
 
+### Benchmarking tips
+
+- **Drafted decoding is on by default** for models that ship a draft file. On the Flash-Next models it gives the same text at temperature 0, so turning it off (`"draft": false` in the load request) only changes speed. Measure both ways. For other models, compare with it off. In beta.16 and earlier, setting `thinking_budget` turned drafting off; update before comparing.
+- **Repeated prompts reuse the cached prompt start**, so prefill looks much faster the second time. Start each test prompt differently.
+- **Thinking models may spend a small `max_tokens` entirely on reasoning.** Give them room, and read both `content` and `reasoning_content`. To cap reasoning, set `thinking_budget` (0 turns it off).
+- **Tool names** must match `[a-zA-Z0-9_-]{1,64}`, the OpenAI rule. Dots aren't allowed.
+- **Big downloads:** sign in to Hugging Face first (Settings → Models & engine → Hugging Face sign-in, or `HF_TOKEN` in the environment for Docker). Anonymous downloads can be slow.
+
 ## What you need
 
 | | |
